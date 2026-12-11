@@ -6,8 +6,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class SeguridadBasicaApplication {
 
-    public static void main(String[] args) {
-        SpringApplication.run(SeguridadBasicaApplication.class, args);
-    }
+  public static void main(String[] args) {
+    SpringApplication.run(SeguridadBasicaApplication.class, args);
+  }
 
 }
+
