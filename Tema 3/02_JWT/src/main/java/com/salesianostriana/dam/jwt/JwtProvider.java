@@ -12,20 +12,19 @@ import java.util.UUID;
 @Component
 public class JwtProvider {
 
-    public String generarToken(String username,
-                               String rol,
-                               SecretKey claveSecreta) {
-        return Jwts.builder()
-                .subject(username)
-                .claim("role", rol)
-                //.id(UUID.randomUUID().toString()) ID token, no de user
-                .issuedAt(new Date())
-                .expiration(Date.from(Instant.now().plusSeconds(5)))
-                .signWith(claveSecreta)
-                .compact();
+  public String generarToken(String username,
+      String rol,
+      SecretKey claveSecreta) {
+    return Jwts.builder()
+        .subject(username)
+        .claim("role", rol)
+        //.id(UUID.randomUUID().toString()) ID token, no de user
+        .issuedAt(new Date())
+        .expiration(Date.from(Instant.now().plusSeconds(5)))
+        .signWith(claveSecreta)
+        .compact();
 
 
-
-    }
+  }
 
 }

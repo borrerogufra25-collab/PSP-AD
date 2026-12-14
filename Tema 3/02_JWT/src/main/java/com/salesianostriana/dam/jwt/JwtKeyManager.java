@@ -7,13 +7,13 @@ import javax.crypto.SecretKey;
 
 public class JwtKeyManager {
 
-    public static String SECRETO = "elsecretoquemasmegustaeseliberico";
+  public static String SECRETO = "elsecretoquemasmegustaeseliberico";
 
 
-    //HMAC-SHA256
-    public static SecretKey obtenerClaveSecreta() {
-        //return Jwts.SIG.HS256.key().build();
-        return Keys.hmacShaKeyFor(SECRETO.getBytes());
-    }
+  //HMAC-SHA256
+  public static SecretKey obtenerClaveSecreta() {
+    //return Jwts.SIG.HS256.key().build();
+    return Keys.hmacShaKeyFor(SECRETO.getBytes());
+  }
 
 }
