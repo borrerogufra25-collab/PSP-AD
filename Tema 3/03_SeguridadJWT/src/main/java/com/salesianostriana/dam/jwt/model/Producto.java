@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @Builder
 public class Producto {
 
-  private Long id;
-  private String nombre;
+    private Long id;
+    private String nombre;
 
 }

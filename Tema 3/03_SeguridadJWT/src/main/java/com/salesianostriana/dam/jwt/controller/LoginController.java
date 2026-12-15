@@ -15,12 +15,12 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class LoginController {
 
-  private final AuthService authService;
+    private final AuthService authService;
 
-  @PostMapping("/login")
-  public ResponseEntity<LoginResponse> doLogin(@RequestBody LoginRequest loginRequest) {
-    return ResponseEntity.status(201)
-        .body(authService.doLogin(loginRequest));
-  }
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponse> doLogin(@RequestBody LoginRequest loginRequest) {
+        return ResponseEntity.status(201)
+                .body(authService.doLogin(loginRequest));
+    }
 
 }
