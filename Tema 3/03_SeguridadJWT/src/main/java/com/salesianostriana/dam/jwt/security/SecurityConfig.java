@@ -1,5 +1,7 @@
 package com.salesianostriana.dam.jwt.security;
 
+import com.salesianostriana.dam.jwt.security.error.JwtAccessDeniedHandler;
+import com.salesianostriana.dam.jwt.security.error.JwtAuthenticationEntryPoint;
 import com.salesianostriana.dam.jwt.security.jwt.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -27,10 +29,8 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
-
-
-
-
+    private final JwtAccessDeniedHandler jwtAccessDeniedHandler;
+    private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
 
 
     @Bean
@@ -46,7 +46,13 @@ public class SecurityConfig {
                         .requestMatchers("/error").permitAll()
                         .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
                         .requestMatchers("/api/jwt/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/producto").hasRole("ADMIN")
                         .anyRequest().authenticated()                         // Cualquier otra ruta requiere estar autenticado
+                )
+                .exceptionHandling(excep ->
+                        excep
+                                .authenticationEntryPoint(jwtAuthenticationEntryPoint)
+                                .accessDeniedHandler(jwtAccessDeniedHandler)
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
