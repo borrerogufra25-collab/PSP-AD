@@ -6,20 +6,22 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class Controlador {
 
-  @GetMapping("/user")
-  public String user() {
-    return "Hola user";
-  }
+    @GetMapping("/user")
+    public String user() {
+        return "Hola user";
+    }
 
-  @GetMapping("/admin")
-  public String admin() {
-    return "Hola admin";
-  }
+    @GetMapping("/admin")
+    public String admin() {
+        return "Hola admin";
+    }
 
-  @GetMapping("/publico")
-  public String publico() {
-    return "Hola mundo";
-  }
+    @GetMapping("/publico")
+    public String publico() {
+        return "Hola mundo";
+    }
+
+
 
 
 }
